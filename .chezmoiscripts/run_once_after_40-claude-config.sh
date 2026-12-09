@@ -133,9 +133,13 @@ rm -f "$HOME/.claude/hooks/caveman-activate.js" \
 # --- mem0 memory MCP (hosted: https://mcp.mem0.ai/mcp) ----------------------
 # One memory backend on purpose. The `mem0@mem0-plugins` Claude Code plugin is
 # deliberately NOT installed: two mem0 backends split writes across two stores.
-# MEM0_API_KEY comes from ~/.config/mise/conf.d/secrets.local.toml (never committed);
-# skipped silently when the secret is not in the env (e.g. dev containers).
-if command -v claude >/dev/null 2>&1 && [ -n "${MEM0_API_KEY:-}" ]; then
+# MEM0_API_KEY comes from ~/.config/mise/conf.d/secrets.local.toml (never committed).
+# Remove first: `claude mcp add` is a no-op on an existing entry, so a rotated key
+# would never reach it.
+if command -v claude >/dev/null 2>&1 && [ -z "${MEM0_API_KEY:-}" ]; then
+  echo "warning: MEM0_API_KEY not set, mem0-mcp not registered; add it to ~/.config/mise/conf.d/secrets.local.toml and re-run chezmoi apply" >&2
+elif command -v claude >/dev/null 2>&1; then
+  claude mcp remove -s user mem0-mcp >/dev/null 2>&1 || true
   claude mcp add -s user --transport http mem0-mcp https://mcp.mem0.ai/mcp \
     --header "Authorization: Bearer $MEM0_API_KEY" >/dev/null 2>&1 || true
 fi
@@ -178,7 +182,7 @@ fi
 # (never committed). A missing token warns instead of failing: dev containers
 # have no token and must still apply. Before the warning, the skip was silent
 # and left CLAUDE.md pointing at an ask_vault that was never registered.
-# Remove first: unlike mem0/tavily above, this token is expected to rotate,
+# Remove first: unlike tavily above, this token is expected to rotate,
 # and `claude mcp add` is a no-op on an existing entry (same lean-ctx gotcha
 # higher up in this file) — without removing first, a rotated
 # VAULT_AGENT_TOKEN would never reach an already-registered entry.
