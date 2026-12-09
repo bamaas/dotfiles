@@ -28,12 +28,6 @@
         "source": "github"
       }
     },
-    "mem0-plugins": {
-      "source": {
-        "repo": "mem0ai/mem0",
-        "source": "github"
-      }
-    },
     "ykdojo": {
       "source": {
         "repo": "ykdojo/claude-code-tips",
