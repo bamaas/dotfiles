@@ -83,7 +83,8 @@ Where to look, per question. Pick one; never search two for the same thing.
   adding a reworded copy. Every `add_memory` passes `infer=false` (extraction
   rewrites and splits curated text), `user_id="mem0-mcp"` and `metadata`
   `{topic, repo}`: `repo` is the repo's directory name, left out when the fact
-  holds everywhere.
+  holds everywhere. `update_memory` replaces the whole metadata object — resend
+  every key.
 
 ## Changing my system
 
