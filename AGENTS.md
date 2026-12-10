@@ -41,7 +41,17 @@ with a key in it) in `~/.claude/settings.local.json`, which Claude Code merges o
 and chezmoi ignores. Never move an MCP server with a key in its URL into the tracked
 half.
 
+## Decisions
+
+`docs/adr/` holds why this repo does something and what it rejected. One file per
+topic; a decision that no longer holds is marked superseded, not deleted.
+
+- [ADR 001: Moraine session search](docs/adr/001-moraine-session-search.md)
+
 ## Gotchas that have already bitten
+
+- **The moraine version is pinned in three places** that must change together,
+  because every `moraine up` migrates the shared ClickHouse. See ADR 001, D5.
 
 - **Installers write into managed files.** `graphify install` appends to
   `~/.claude/CLAUDE.md`; `lean-ctx init` rewrites hooks in `~/.claude/settings.json`,
