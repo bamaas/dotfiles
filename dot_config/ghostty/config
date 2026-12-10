@@ -14,6 +14,7 @@ keybind = cmd+d=text:\x1bd
 keybind = cmd+w=text:\x1bw
 keybind = cmd+shift+left_bracket=text:\x1b[
 keybind = cmd+shift+right_bracket=text:\x1b]
+keybind = cmd+k=text:\x1bs
 
 # Other cmd -> ctrl passthrough for zellij modes
 keybind = cmd+g=text:\x07

@@ -16,6 +16,14 @@ keybinds {
         bind "Alt a" { NextSwapLayout; }
         bind "Alt m" { ToggleFocusFullscreen; }
         bind "Alt g" { SwitchToMode "locked"; }
+        // Fuzzy-find a tab by name (room plugin, see .chezmoiexternal.toml)
+        bind "Alt s" {
+            LaunchOrFocusPlugin "file:~/.config/zellij/plugins/room.wasm" {
+                floating true
+                ignore_case true
+                quick_jump true
+            }
+        }
     }
     // unlock from within locked mode (locked mode ignores all unbound keys)
     locked {

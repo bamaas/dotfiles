@@ -73,3 +73,10 @@
     stripComponents = 4
     include = ["*/.agents/skills/readme-wizard/**"]
     refreshPeriod = "168h"
+
+# zellij tab finder plugin (github.com/rvcas/room), bound to Alt s in
+# dot_config/zellij/config.kdl. Pinned: zellij plugins can break across versions.
+
+[".config/zellij/plugins/room.wasm"]
+    type = "file"
+    url = "https://github.com/rvcas/room/releases/download/v1.2.2/room.wasm"
