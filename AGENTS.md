@@ -115,3 +115,5 @@ topic; a decision that no longer holds is marked superseded, not deleted.
   shims-first PATH, one `mise reshim` aims all ~250 shims at `shims/mise`, which
   then points at itself — `too many levels of symbolic links` for every tool.
   Recover with `PATH=~/.local/bin:$PATH ~/.local/bin/mise reshim --force`.
+  `disable_tools` in `dot_config/mise/config.toml.tmpl` blocks the same pin from
+  any project config, so a repo cannot reintroduce it.

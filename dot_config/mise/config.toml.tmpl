@@ -75,6 +75,10 @@ experimental = true
 # run_once_after_10 (set -eu) and the entire bootstrap with it. Verification of
 # every other backend (aqua, github) is untouched.
 python.github_attestations = false
+# mise must never manage itself (AGENTS.md): a project that pins it as a tool
+# (talon once had "github:jdx/mise") installs a shims/mise that one reshim on a
+# shims-first PATH turns into a symlink loop. This drops such pins everywhere.
+disable_tools = ["github:jdx/mise", "aqua:jdx/mise"]
 
 [env]
 # Machine-local env (KUBECONFIG, trusted paths, secrets) lives in
