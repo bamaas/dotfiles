@@ -62,6 +62,7 @@ Where to look, per question. Pick one; never search two for the same thing.
 | Architecture, multi-hop paths, code+docs+SQL in one view | graphify | `/graphify query "..."` — only where `graphify-out/` exists and is current |
 | Why this repo does X / what it rejected | `docs/adr/` | read it; git history for the rest |
 | My preferences / my past gotcha / a decision only I hold | mem0 | `mcp__mem0-mcp__search_memories` |
+| What was said or done in an earlier agent session (exact commands, errors, how a decision was reached) | moraine | `mcp__moraine__search_sessions`, then `open`; keyword search, use distinctive terms — only where the `mcp__moraine__*` tools are loaded |
 | My notes, bookmarks, saved articles, research | lucidvault | `ask_vault` (vault-agent); local fallback if unreachable |
 | Current events, prices, versions, docs, a given URL | the web | `web-researcher` subagent, never built-in `WebSearch` |
 
