@@ -5,7 +5,7 @@ set -eu
 
 # Pinned here, not in config.toml: mise must never manage itself (see AGENTS.md).
 # `mise self-update` would move it off the pin until the next change to this script.
-MISE_VERSION="2026.8.2"
+MISE_VERSION="2026.11.1"
 
 export PATH="$HOME/.local/bin:$PATH"
 
