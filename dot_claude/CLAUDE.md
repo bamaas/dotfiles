@@ -75,13 +75,15 @@ Where to look, per question. Pick one; never search two for the same thing.
   structure, past fixes). Code moves; mem0 does not notice.
 - On conflict about current code: the code wins over graphify's index, which wins
   over mem0. Rebuild the graphify index after a large refactor.
-- mem0 = `mem0-mcp` (hosted HTTP) only. The `mem0@mem0-plugins` plugin is
-  deliberately not installed — two backends split writes across two stores.
+- My long-term memory is mem0 (MCP server `mem0-mcp`, hosted HTTP), not the
+  file-based memory: that one is switched off, never write memory files. The
+  `mem0@mem0-plugins` plugin is deliberately not installed — two backends split
+  writes across two stores.
 - Writing to mem0: `search_memories` first, and `update_memory` the hit instead of
-  adding a second copy — an add never merges. Every `add_memory` passes
-  `infer=false` (extraction rewrites and splits curated text), `user_id="mem0-mcp"`
-  and `metadata` `{topic, repo}`: `repo` is the repo's directory name, left out
-  when the fact holds everywhere.
+  adding a reworded copy. Every `add_memory` passes `infer=false` (extraction
+  rewrites and splits curated text), `user_id="mem0-mcp"` and `metadata`
+  `{topic, repo}`: `repo` is the repo's directory name, left out when the fact
+  holds everywhere.
 
 ## Changing my system
 
