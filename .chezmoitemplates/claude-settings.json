@@ -8,7 +8,9 @@
     "claude-hud@claude-hud": true,
     "dx@ykdojo": true,
     "gopls-lsp@claude-plugins-official": true,
+{{- if eq .chezmoi.os "linux" }}
     "moraine@moraine": true,
+{{- end }}
     "warp@claude-code-warp": true
   },
   "extraKnownMarketplaces": {
@@ -30,6 +32,7 @@
         "source": "github"
       }
     },
+{{- if eq .chezmoi.os "linux" }}
     "moraine": {
       "source": {
         "ref": "v0.7.8",
@@ -41,6 +44,7 @@
         ]
       }
     },
+{{- end }}
     "ykdojo": {
       "source": {
         "repo": "ykdojo/claude-code-tips",

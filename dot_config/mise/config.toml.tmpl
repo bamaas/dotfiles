@@ -57,9 +57,12 @@ uv = "latest"
 yamllint = "1.37.0"
 "pipx:commitizen" = "latest"
 "pipx:graphifyy" = "latest"   # /graphify codebase knowledge graph (binary: graphify)
-# Pinned: every `moraine up` migrates the shared ClickHouse (LXC 120,
-# 192.168.8.31), so all machines that use it must run the same version.
+{{- if eq .chezmoi.os "linux" }}
+# Linux only for now: the Mac does not run moraine yet. Pinned: every
+# `moraine up` migrates the shared ClickHouse (LXC 120, 192.168.8.31), so all
+# machines that use it must run the same version.
 "pipx:moraine-cli" = "0.7.8"
+{{- end }}
 poetry = "latest"
 zarf = "latest"
 {{- end }}
