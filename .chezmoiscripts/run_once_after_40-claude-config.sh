@@ -140,8 +140,12 @@ if command -v claude >/dev/null 2>&1 && [ -z "${MEM0_API_KEY:-}" ]; then
   echo "warning: MEM0_API_KEY not set, mem0-mcp not registered; add it to ~/.config/mise/conf.d/secrets.local.toml and re-run chezmoi apply" >&2
 elif command -v claude >/dev/null 2>&1; then
   claude mcp remove -s user mem0-mcp >/dev/null 2>&1 || true
-  claude mcp add -s user --transport http mem0-mcp https://mcp.mem0.ai/mcp \
-    --header "Authorization: Bearer $MEM0_API_KEY" >/dev/null 2>&1 || true
+  # The remove above already ran, so a failed add leaves no entry at all: warn.
+  # Its own output stays discarded because it can echo the header with the key.
+  if ! claude mcp add -s user --transport http mem0-mcp https://mcp.mem0.ai/mcp \
+    --header "Authorization: Bearer $MEM0_API_KEY" >/dev/null 2>&1; then
+    echo "warning: claude mcp add failed, mem0-mcp is not registered; re-run chezmoi apply" >&2
+  fi
 fi
 
 # --- tavily web search MCP (hosted: https://mcp.tavily.com/mcp/) -------------
