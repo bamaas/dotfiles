@@ -199,6 +199,38 @@ elif command -v claude >/dev/null 2>&1; then
     --header "Authorization: Bearer $VAULT_AGENT_TOKEN" >/dev/null 2>&1 || true
 fi
 
+# --- moraine session search (pipx:moraine-cli, installed by mise) ------------
+# Local ingest + MCP backend on 127.0.0.1:8080, ClickHouse is remote (see
+# dot_moraine/config.toml). `moraine setup integrations claude-code` is not
+# used: its `claude plugin marketplace update` step hung on the git fetch
+# (2026-12-10), so the three commands it wraps are run here instead. The plugin
+# ships skills only, no hooks. The marketplace ref and the version guard follow
+# the mise pin: bump all three together with dot_config/mise/config.toml.tmpl
+# and .chezmoitemplates/claude-settings.json.
+MORAINE_VERSION=0.7.8
+if command -v claude >/dev/null 2>&1 && command -v moraine >/dev/null 2>&1; then
+  if ! grep -A6 '"moraine@moraine"' "$HOME/.claude/plugins/installed_plugins.json" 2>/dev/null \
+       | grep -q "\"version\": \"$MORAINE_VERSION\""; then
+    claude plugin marketplace remove moraine >/dev/null 2>&1 || true
+    claude plugin marketplace add "eric-tramel/moraine#v$MORAINE_VERSION" \
+      --sparse .claude-plugin plugins >/dev/null 2>&1 || true
+    claude plugin install moraine@moraine -s user >/dev/null 2>&1 \
+      || echo "warning: moraine plugin install failed; re-run chezmoi apply" >&2
+  fi
+  if ! claude mcp get moraine >/dev/null 2>&1; then
+    claude mcp add -s user --transport http moraine http://127.0.0.1:8080/mcp >/dev/null 2>&1 \
+      || echo "warning: claude mcp add failed, moraine MCP is not registered; re-run chezmoi apply" >&2
+  fi
+  # Linux hosts with a user systemd: start moraine at boot (lingering) or login.
+  if [ -f "$HOME/.config/systemd/user/moraine.service" ] \
+     && systemctl --user show-environment >/dev/null 2>&1 \
+     && ! systemctl --user is-enabled moraine.service >/dev/null 2>&1; then
+    systemctl --user daemon-reload
+    systemctl --user enable --now moraine.service >/dev/null 2>&1 \
+      || echo "warning: could not enable moraine.service" >&2
+  fi
+fi
+
 # --- graphify codebase knowledge graph (pipx:graphifyy, installed by mise) ---
 # Registers the /graphify skill in ~/.claude/skills/graphify. The installer also
 # appends a `## graphify` block to ~/.claude/CLAUDE.md restating the skill's own

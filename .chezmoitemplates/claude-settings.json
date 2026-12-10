@@ -8,6 +8,7 @@
     "claude-hud@claude-hud": true,
     "dx@ykdojo": true,
     "gopls-lsp@claude-plugins-official": true,
+    "moraine@moraine": true,
     "warp@claude-code-warp": true
   },
   "extraKnownMarketplaces": {
@@ -27,6 +28,17 @@
       "source": {
         "repo": "jarrodwatts/claude-hud",
         "source": "github"
+      }
+    },
+    "moraine": {
+      "source": {
+        "ref": "v0.7.8",
+        "repo": "eric-tramel/moraine",
+        "source": "github",
+        "sparsePaths": [
+          ".claude-plugin",
+          "plugins"
+        ]
       }
     },
     "ykdojo": {
