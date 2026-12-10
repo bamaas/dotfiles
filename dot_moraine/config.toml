@@ -1,0 +1,23 @@
+# Moraine: indexes agent session files into ClickHouse and serves MCP search
+# on http://127.0.0.1:8080/mcp. Only keys that differ from the built-in
+# defaults are set here (`moraine setup config --dry-run` shows the full set).
+
+# Remote ClickHouse: unprivileged LXC 120 `clickhouse` on Proxmox 192.168.8.8.
+# A healthy remote endpoint makes moraine treat ClickHouse as unmanaged, so no
+# local ClickHouse is installed or started. CLICKHOUSE_PASSWORD comes from
+# ~/.config/mise/conf.d/secrets.local.toml (never committed).
+[clickhouse]
+url = "http://192.168.8.31:8123"
+database = "moraine"
+username = "moraine"
+password = { env = "CLICKHOUSE_PASSWORD" }
+request_compression = "gzip"
+
+# Defaults, written out because `moraine setup` adds both keys to this file
+# when they are absent, which would show up as chezmoi drift.
+[backend]
+bind = "127.0.0.1"
+start_on_up = true
+
+[runtime]
+clickhouse_auto_install = false

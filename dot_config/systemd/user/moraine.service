@@ -1,0 +1,16 @@
+[Unit]
+Description=Moraine ingest and MCP backend (ClickHouse is remote)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# `moraine up` starts its services detached and returns, and moraine installs
+# no OS service of its own. The mise shim supplies CLICKHOUSE_PASSWORD from
+# ~/.config/mise/conf.d/secrets.local.toml.
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=%h/.local/share/mise/shims/moraine up --output plain
+ExecStop=%h/.local/share/mise/shims/moraine down --output plain
+
+[Install]
+WantedBy=default.target

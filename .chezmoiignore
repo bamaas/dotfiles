@@ -12,6 +12,11 @@ setup
 .zshrc.local
 .config/mise/conf.d/secrets.local.toml
 
+# systemd user units — Linux only
+{{ if ne .chezmoi.os "linux" }}
+.config/systemd
+{{ end }}
+
 # k9s runtime / context-specific state
 .config/k9s/clusters
 .config/k9s/benchmarks
