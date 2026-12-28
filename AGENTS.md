@@ -41,12 +41,17 @@ with a key in it) in `~/.claude/settings.local.json`, which Claude Code merges o
 and chezmoi ignores. Never move an MCP server with a key in its URL into the tracked
 half.
 
+The `autoMode` block (context for the auto mode classifier) names machines and
+projects. It lives in `~/.claude/automode.local.json` and is merged into the rendered
+settings when that file exists (ADR 002). Never put it in the tracked template.
+
 ## Decisions
 
 `docs/adr/` holds why this repo does something and what it rejected. One file per
 topic; a decision that no longer holds is marked superseded, not deleted.
 
 - [ADR 001: Moraine session search](docs/adr/001-moraine-session-search.md)
+- [ADR 002: Auto mode context stays in a local file](docs/adr/002-auto-mode-context-local-file.md)
 
 ## Gotchas that have already bitten
 

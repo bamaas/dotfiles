@@ -6,6 +6,16 @@
   The settings themselves live in .chezmoitemplates/claude-settings.json.
 */ -}}
 {{- $desired := includeTemplate "claude-settings.json" . -}}
+{{- /*
+  Auto mode context names machines and projects, so it stays out of this public
+  repo: a local, untracked file holds the whole "autoMode" block and is merged
+  in when it exists (ADR 002). Claude Code reads that block from this file only,
+  never from a repository.
+*/ -}}
+{{- $local := joinPath .chezmoi.homeDir ".claude/automode.local.json" -}}
+{{- if stat $local -}}
+{{-   $desired = set ($desired | fromJson) "autoMode" (include $local | fromJson) | toPrettyJson -}}
+{{- end -}}
 {{- if and .chezmoi.stdin (eq (.chezmoi.stdin | fromJson | toJson) ($desired | fromJson | toJson)) -}}
 {{- .chezmoi.stdin -}}
 {{- else -}}
