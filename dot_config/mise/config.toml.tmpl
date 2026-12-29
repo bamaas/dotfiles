@@ -5,11 +5,11 @@ node = "latest"
 # Pinned, not "latest", so an upgrade is a deliberate step: lean-ctx rewrites
 # ~/.claude/CLAUDE.md, ~/.claude/settings.json, ~/.zshrc and ~/.zshenv whenever a
 # new version's server starts, and the source here has to be brought in line by
-# hand (see AGENTS.md), incl. the version in the three lean-ctx hook paths in
+# hand (see AGENTS.md), incl. the version in every lean-ctx hook path in
 # .chezmoitemplates/claude-settings.json. The github backend, not
 # npm:lean-ctx-bin: that package's postinstall always downloads GitHub's
 # *latest* binary, so its pin did not hold (a rebuild of "3.10.4" got 3.11.4).
-"github:yvgude/lean-ctx" = "3.10.4"
+"github:yvgude/lean-ctx" = "3.12.30"
 ripgrep = "latest"
 shellcheck = "0.11.0"
 fzf = "latest"

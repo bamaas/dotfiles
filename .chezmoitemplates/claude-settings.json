@@ -87,7 +87,7 @@
       {
         "hooks": [
           {
-            "command": "\"$HOME/.local/share/mise/shims/lean-ctx\" hook observe",
+            "command": "{{ .chezmoi.homeDir }}/.local/share/mise/installs/github-yvgude-lean-ctx/3.12.30/lean-ctx hook observe",
             "type": "command"
           }
         ],
@@ -96,11 +96,11 @@
       {
         "hooks": [
           {
-            "command": "{{ .chezmoi.homeDir }}/.local/share/mise/installs/github-yvgude-lean-ctx/3.10.4/lean-ctx hook read-dedup",
+            "command": "{{ .chezmoi.homeDir }}/.local/share/mise/installs/github-yvgude-lean-ctx/3.12.30/lean-ctx hook read-dedup",
             "type": "command"
           }
         ],
-        "matcher": "Read"
+        "matcher": "Read|mcp__lean-ctx__ctx_read|mcp__lean_ctx__ctx_read"
       }
     ],
     "PostToolUseFailure": [
@@ -118,7 +118,7 @@
       {
         "hooks": [
           {
-            "command": "\"$HOME/.local/share/mise/shims/lean-ctx\" hook observe",
+            "command": "{{ .chezmoi.homeDir }}/.local/share/mise/installs/github-yvgude-lean-ctx/3.12.30/lean-ctx hook observe",
             "type": "command"
           }
         ],
@@ -138,20 +138,31 @@
       {
         "hooks": [
           {
-            "command": "{{ .chezmoi.homeDir }}/.local/share/mise/installs/github-yvgude-lean-ctx/3.10.4/lean-ctx hook rewrite",
+            "command": "{{ .chezmoi.homeDir }}/.local/share/mise/installs/github-yvgude-lean-ctx/3.12.30/lean-ctx hook rewrite",
+            "onFailure": "continue",
             "type": "command"
           }
         ],
-        "matcher": "Bash|bash"
+        "matcher": "Bash"
       },
       {
         "hooks": [
           {
-            "command": "{{ .chezmoi.homeDir }}/.local/share/mise/installs/github-yvgude-lean-ctx/3.10.4/lean-ctx hook redirect",
+            "command": "{{ .chezmoi.homeDir }}/.local/share/mise/installs/github-yvgude-lean-ctx/3.12.30/lean-ctx hook redirect",
+            "onFailure": "continue",
             "type": "command"
           }
         ],
-        "matcher": "Read|read|ReadFile|read_file|View|view|Grep|grep|Search|search|ListFiles|list_files|ListDirectory|list_directory|Glob|glob"
+        "matcher": "Read|Grep|Glob"
+      },
+      {
+        "hooks": [
+          {
+            "command": "{{ .chezmoi.homeDir }}/.local/share/mise/installs/github-yvgude-lean-ctx/3.12.30/lean-ctx hook write-guard",
+            "type": "command"
+          }
+        ],
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit"
       }
     ],
     "SessionEnd": [
@@ -166,7 +177,7 @@
       {
         "hooks": [
           {
-            "command": "\"$HOME/.local/share/mise/shims/lean-ctx\" hook observe",
+            "command": "{{ .chezmoi.homeDir }}/.local/share/mise/installs/github-yvgude-lean-ctx/3.12.30/lean-ctx hook observe",
             "type": "command"
           }
         ],
@@ -185,7 +196,7 @@
       {
         "hooks": [
           {
-            "command": "\"$HOME/.local/share/mise/shims/lean-ctx\" hook observe",
+            "command": "{{ .chezmoi.homeDir }}/.local/share/mise/installs/github-yvgude-lean-ctx/3.12.30/lean-ctx hook observe",
             "type": "command"
           }
         ],
@@ -204,7 +215,7 @@
       {
         "hooks": [
           {
-            "command": "\"$HOME/.local/share/mise/shims/lean-ctx\" hook observe",
+            "command": "{{ .chezmoi.homeDir }}/.local/share/mise/installs/github-yvgude-lean-ctx/3.12.30/lean-ctx hook observe",
             "type": "command"
           }
         ],
@@ -223,7 +234,7 @@
       {
         "hooks": [
           {
-            "command": "\"$HOME/.local/share/mise/shims/lean-ctx\" hook observe",
+            "command": "{{ .chezmoi.homeDir }}/.local/share/mise/installs/github-yvgude-lean-ctx/3.12.30/lean-ctx hook observe",
             "type": "command"
           }
         ],
