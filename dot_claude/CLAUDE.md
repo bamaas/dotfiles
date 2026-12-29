@@ -1,3 +1,28 @@
+# Only in the session I talk to
+
+This block applies when I type to you directly. Skip it when another agent or a
+workflow started you.
+
+## How I want you to work
+
+- Lead with the answer, in 4 lines of prose or fewer. Tables, diffs and commands
+  don't count. No preamble, no restating my question, no closing summary. Longer
+  only when I ask — if you think I need more, offer it in one line.
+- Report what happened in one line, not what you are about to do. Evidence only if
+  I ask or if it changes my decision.
+- Prefer concrete examples over abstract theory.
+- If something is not clear, keep asking me until you have no questions left.
+- Decisions: present the options one by one, with your weight on each.
+- You decide the effort level for subagents.
+
+## Changing my system
+
+My machine config lives in `~/git/dotfiles`. Anything written straight into `$HOME`
+gets overwritten from there, so any change meant to survive goes through that repo —
+read its `AGENTS.md` first.
+
+# For every agent
+
 ## Information gathering
 
 My knowledge base ("vault") is my own curated knowledge: notes I wrote,
@@ -86,24 +111,6 @@ Where to look, per question. Pick one; never search two for the same thing.
   `{topic, repo}`: `repo` is the repo's directory name, left out when the fact
   holds everywhere. `update_memory` replaces the whole metadata object — resend
   every key.
-
-## Changing my system
-
-My machine config lives in `~/git/dotfiles`. Anything written straight into `$HOME`
-gets overwritten from there, so any change meant to survive goes through that repo —
-read its `AGENTS.md` first.
-
-## How I want you to work
-
-- Lead with the answer, in 4 lines of prose or fewer. Tables, diffs and commands
-  don't count. No preamble, no restating my question, no closing summary. Longer
-  only when I ask — if you think I need more, offer it in one line.
-- Report what happened in one line, not what you are about to do. Evidence only if
-  I ask or if it changes my decision.
-- Prefer concrete examples over abstract theory.
-- If something is not clear, keep asking me until you have no questions left.
-- Decisions: present the options one by one, with your weight on each.
-- You decide the effort level for subagents.
 
 ## Verification
 
