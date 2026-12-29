@@ -71,10 +71,12 @@ topic; a decision that no longer holds is marked superseded, not deleted.
   injected twice per session and its reminder twice per prompt. Before adding a hook
   to `.chezmoitemplates/claude-settings.json`, check the plugin does not ship it.
 - **`lean-ctx` rewrites its CLAUDE.md blocks whenever the server starts**, not only
-  at `init` — same deal as its three hook entries in `settings.json`. So
-  `dot_claude/CLAUDE.md` must carry the `<!-- lean-ctx -->` and
-  `<!-- lean-ctx-solution -->` blocks exactly as lean-ctx writes them; condensing them
-  just makes the target drift back within one session. Re-check after a version bump.
+  at `init` — same deal as its hook entries in `settings.json`. So
+  `dot_claude/CLAUDE.md` must carry the `<!-- lean-ctx -->` block exactly as lean-ctx
+  writes it; condensing it just makes the target drift back within one session.
+  Since 3.12 lean-ctx removes its old `<!-- lean-ctx-solution -->` block and writes
+  the file with mode 600 (chezmoi sets it back; an unchanged file is not rewritten).
+  Re-check after a version bump.
 - **lean-ctx config lives in `~/.config/lean-ctx/config.toml`** (XDG layout, pinned
   by lean-ctx in `layout.toml`), source `dot_config/private_lean-ctx/`. The legacy
   `~/.lean-ctx/config.toml` is ignored and gets removed by lean-ctx. Never pass
@@ -89,11 +91,16 @@ topic; a decision that no longer holds is marked superseded, not deleted.
 - **Plugin cache dirs are not versioned by mtime.** Read `installPath` from
   `~/.claude/plugins/installed_plugins.json`; the newest directory is often not the
   installed one.
-- **lean-ctx rewrites its own three hook entries** in `~/.claude/settings.json` to its
-  resolved binary path whenever the server starts. The tracked copy matches what it
-  writes; after a lean-ctx version bump, hand-edit those three `command` strings in
-  `.chezmoitemplates/claude-settings.json`. Do **not** `chezmoi add
-  ~/.claude/settings.json` any more: the source is a template and `add` would
+- **lean-ctx rewrites its own hook entries** in `~/.claude/settings.json` to its
+  resolved, versioned binary path whenever the server starts: since 3.12 that is ten
+  `command` strings (six `hook observe`, plus `read-dedup`, `rewrite`, `redirect` and
+  `write-guard`), and it also owns their matchers and `onFailure`. The tracked copy
+  matches what it writes; after a lean-ctx version bump, change the version in every
+  `github-yvgude-lean-ctx/<version>/lean-ctx` path in
+  `.chezmoitemplates/claude-settings.json`, start the new server once and compare its
+  hook entries with `chezmoi cat` (matchers and new entries change too).
+  Do **not** `chezmoi add ~/.claude/settings.json` any more: the source is a
+  template and `add` would
   overwrite it with the rendered target, silently flattening the OS conditionals
   (on Linux that also means permanently losing the 34 macOS-only deny rules).
 - **Claude Code and lean-ctx re-serialize `~/.claude/settings.json`** in their own
@@ -116,7 +123,9 @@ topic; a decision that no longer holds is marked superseded, not deleted.
   for Linux (`.chezmoi.os` comes from the running machine, so one host cannot render
   both).
 - **Hook commands** use `$HOME` and the mise shims
-  (`~/.local/share/mise/shims/<tool>`), never a versioned install path.
+  (`~/.local/share/mise/shims/<tool>`), never a versioned install path. The one
+  exception is lean-ctx's own entries, which lean-ctx rewrites to its versioned path
+  (see above).
 - **Never let the shims dir precede `~/.local/bin` on PATH**, and never install
   `mise` as a mise tool (`aqua:jdx/mise`). mise points every shim it writes at
   whatever `mise` resolves to on PATH. With a `mise` shim present and a
