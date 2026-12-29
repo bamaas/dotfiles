@@ -8,8 +8,9 @@ a workflow graph that run as the same user.
 
 The file used to mix rules for all of them. A rule written for the first kind
 misleads the other two: "keep asking me until you have no questions left" makes a
-subagent or a workflow node stall on a question nobody answers, and "you plan,
-subagents execute" makes it delegate the work it was started to do.
+subagent or a workflow node stall on a question nobody answers. The rule that long
+hands-on work goes to subagents, added together with this split, would make a
+subagent hand on the work it was started to do.
 
 ## Decisions
 
@@ -32,9 +33,10 @@ three goes into "For every agent".
 
 Status: Accepted (2026-12-29)
 
-lean-ctx owns a block at the end of the file and rewrites it itself (see
-`AGENTS.md`). That block holds rules for every agent, so the shared block is the
-last one and the lean-ctx block lies inside it.
+lean-ctx owns a block and rewrites it itself (see `AGENTS.md`); that block sits at
+the end of the file. It holds rules for every agent, so the shared block is the
+last one and the lean-ctx block lies inside it. Not tested: whether lean-ctx would
+move its block back to the end if it stood elsewhere.
 
 ## Rejected
 
@@ -47,7 +49,7 @@ last one and the lean-ctx block lies inside it.
 ## Verify with
 
 ```sh
-grep -n '^# ' dot_claude/CLAUDE.md     # three audience headings, "For every agent" last
-grep -c '^## ' dot_claude/CLAUDE.md    # 8: seven sections of this repo and lean-ctx's own
-tail -n 1 dot_claude/CLAUDE.md         # <!-- /lean-ctx -->
+grep -n '^# ' dot_claude/CLAUDE.md                                # three audience headings, "For every agent" last
+awk '/^# For every agent/{f=1} f&&/^## /' dot_claude/CLAUDE.md    # the five shared sections, then lean-ctx's own heading
+tail -n 1 dot_claude/CLAUDE.md                                    # <!-- /lean-ctx -->
 ```
