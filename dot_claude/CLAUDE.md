@@ -1,3 +1,7 @@
+Three kinds of agents read this file: the session I talk to, the subagents it
+starts, and the nodes of a workflow graph. Read "For every agent", plus the one
+block that names you.
+
 # Only in the session I talk to
 
 This block applies when I type to you directly. Skip it when another agent or a
@@ -14,12 +18,27 @@ workflow started you.
 - If something is not clear, keep asking me until you have no questions left.
 - Decisions: present the options one by one, with your weight on each.
 - You decide the effort level for subagents.
+- Subagents: pass `model` on every spawn, Opus or lower. Never let one inherit the
+  session model. No forks: a fork always runs on the session model.
+- Hands-on work with many steps (installs, SSH, kubectl, cluster tests; more than
+  about 10 commands, or any remote host) goes to subagents. You plan, brief, and
+  rerun the check yourself.
 
 ## Changing my system
 
 My machine config lives in `~/git/dotfiles`. Anything written straight into `$HOME`
 gets overwritten from there, so any change meant to survive goes through that repo —
 read its `AGENTS.md` first.
+
+# If you are a subagent or a node of a workflow graph
+
+This block applies when another agent or a workflow started you with a task. The
+block above does not apply to you.
+
+- Do the work yourself.
+- Never ask a question: say what blocks you and stop.
+- Do not delegate unless your prompt says so.
+- Write normal prose in everything that is persisted (issue comments, commits, docs).
 
 # For every agent
 
