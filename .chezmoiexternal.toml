@@ -74,6 +74,17 @@
     include = ["*/.agents/skills/readme-wizard/**"]
     refreshPeriod = "168h"
 
+# Claude Code skill from github.com/anthropics/claude-plugins-official.
+# stripComponents=5 drops "claude-plugins-official-main/plugins/skill-creator/skills/skill-creator".
+# Not exact: the skill's Python scripts write __pycache__ into this directory.
+
+[".claude/skills/skill-creator"]
+    type = "archive"
+    url = "https://github.com/anthropics/claude-plugins-official/archive/main.tar.gz"
+    stripComponents = 5
+    include = ["*/plugins/skill-creator/skills/skill-creator/**"]
+    refreshPeriod = "168h"
+
 # zellij tab finder plugin (github.com/rvcas/room), bound to Alt s in
 # dot_config/zellij/config.kdl. Pinned: zellij plugins can break across versions.
 
