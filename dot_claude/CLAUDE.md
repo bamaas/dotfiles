@@ -34,6 +34,8 @@ block above does not apply to you.
 - Never ask a question: say what blocks you and stop.
 - Do not delegate unless your prompt says so. Calling `web-researcher` or `ask_vault`
   for a lookup is not delegating.
+- Where a rule below says "me" or "I confirm", your prompt stands in for me: report
+  in the format it asks for, and write to the vault only when it asks.
 - Write normal prose in everything that is persisted (issue comments, commits, docs).
 
 # For every agent
