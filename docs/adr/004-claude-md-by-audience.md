@@ -23,8 +23,7 @@ Status: Accepted (2026-12-29)
   say what blocks you and stop.
 - `# For every agent`: everything else.
 
-Each of the first two blocks opens with a sentence that says when it applies. The
-sections inside a block keep their `## ` headings and their text.
+The sections inside a block keep their `## ` headings and their text.
 
 A new rule goes into the block of the audience it binds. A rule that binds all
 three goes into "For every agent".
@@ -38,6 +37,23 @@ the end of the file. It holds rules for every agent, so the shared block is the
 last one and the lean-ctx block lies inside it. Not tested: whether lean-ctx would
 move its block back to the end if it stood elsewhere.
 
+### D3. The prompt says which block applies
+
+Status: Accepted (2026-12-29)
+
+An agent cannot see who started it: the prompt of a headless run and the brief of a
+subagent both arrive as an ordinary user message. So the subagent block applies
+only when the prompt says "You are a subagent" or "You are a workflow node", and
+the session block applies in every other case.
+
+The session starts every subagent brief with "You are a subagent." (a rule in the
+session block). A workflow puts "You are a workflow node." into each node prompt.
+An agent definition with `omitClaudeMd: true` does not load the file and needs no
+marker.
+
+A prompt without the marker gets the session block, which is what every agent got
+before the split.
+
 ## Rejected
 
 - **One file per audience.** All three load this one file; a second file would need
@@ -45,6 +61,8 @@ move its block back to the end if it stood elsewhere.
 - **Sections as `###` under the audience headings.** Anything that finds a section
   by its `## ` heading text stops finding it.
 - **The same rule repeated per audience.** Copies drift apart.
+- **"If you cannot tell, use the subagent block."** The agent guesses, and the
+  session the user talks to may stop where it should ask.
 
 ## Verify with
 
