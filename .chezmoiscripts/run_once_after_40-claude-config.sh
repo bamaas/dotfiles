@@ -130,6 +130,16 @@ rm -f "$HOME/.claude/hooks/caveman-activate.js" \
       "$HOME/.claude/hooks/caveman-mode-tracker.js" \
       "$HOME/.claude/hooks/caveman-config.js"
 
+# --- i-have-adhd output style (github.com/ayghri/i-have-adhd) ----------------
+# The plugin stays silent until its SessionStart hook finds
+# ~/.claude/.i-have-adhd-always, which this repo ships as
+# dot_claude/empty_dot_i-have-adhd-always: that file is the always-on switch.
+if command -v claude >/dev/null 2>&1 \
+   && ! grep -q '"i-have-adhd@i-have-adhd"' "$HOME/.claude/plugins/installed_plugins.json" 2>/dev/null; then
+  claude plugin marketplace add ayghri/i-have-adhd >/dev/null 2>&1 || true
+  claude plugin install i-have-adhd@i-have-adhd -s user >/dev/null 2>&1 || true
+fi
+
 # --- mem0 memory MCP (hosted: https://mcp.mem0.ai/mcp) ----------------------
 # One memory backend on purpose. The `mem0@mem0-plugins` Claude Code plugin is
 # deliberately NOT installed: two mem0 backends split writes across two stores.

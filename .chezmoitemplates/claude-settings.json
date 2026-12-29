@@ -8,6 +8,7 @@
     "claude-hud@claude-hud": true,
     "dx@ykdojo": true,
     "gopls-lsp@claude-plugins-official": true,
+    "i-have-adhd@i-have-adhd": true,
 {{- if eq .chezmoi.os "linux" }}
     "moraine@moraine": true,
 {{- end }}
@@ -32,6 +33,12 @@
     "claude-hud": {
       "source": {
         "repo": "jarrodwatts/claude-hud",
+        "source": "github"
+      }
+    },
+    "i-have-adhd": {
+      "source": {
+        "repo": "ayghri/i-have-adhd",
         "source": "github"
       }
     },
