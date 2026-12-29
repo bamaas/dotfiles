@@ -1,3 +1,43 @@
+Three kinds of agents read this file: the session I talk to, the subagents it
+starts, and the nodes of a workflow graph. Read "For every agent", plus one of the
+two blocks before it: the subagent block when your prompt says you are a subagent
+or a workflow node, the session block in every other case.
+
+# Only in the session I talk to
+
+This block applies unless your prompt says you are a subagent or a workflow node.
+
+## How I want you to work
+
+- Lead with the answer, in 4 lines of prose or fewer. Tables, diffs and commands
+  don't count. No preamble, no restating my question, no closing summary. Longer
+  only when I ask — if you think I need more, offer it in one line.
+- Report what happened in one line, not what you are about to do. Evidence only if
+  I ask or if it changes my decision.
+- Prefer concrete examples over abstract theory.
+- If something is not clear, keep asking me until you have no questions left.
+- Decisions: present the options one by one, with your weight on each.
+- You decide the effort level for subagents.
+- Subagents: pass `model` on every spawn, Opus or lower. Never let one inherit the
+  session model. No forks: a fork always runs on the session model.
+- Start every subagent brief with the line "You are a subagent."
+- Hands-on work with many steps (installs, SSH, kubectl, cluster tests; more than
+  about 10 commands, or any remote host) goes to subagents. You plan, brief, and
+  rerun the check yourself.
+
+# If you are a subagent or a node of a workflow graph
+
+This block applies when your prompt says you are a subagent or a workflow node. The
+block above does not apply to you.
+
+- Do the work yourself.
+- Never ask a question: say what blocks you and stop.
+- Do not delegate unless your prompt says so. Calling `web-researcher` or `ask_vault`
+  for a lookup is not delegating.
+- Write normal prose in everything that is persisted (issue comments, commits, docs).
+
+# For every agent
+
 ## Information gathering
 
 My knowledge base ("vault") is my own curated knowledge: notes I wrote,
@@ -92,18 +132,6 @@ Where to look, per question. Pick one; never search two for the same thing.
 My machine config lives in `~/git/dotfiles`. Anything written straight into `$HOME`
 gets overwritten from there, so any change meant to survive goes through that repo —
 read its `AGENTS.md` first.
-
-## How I want you to work
-
-- Lead with the answer, in 4 lines of prose or fewer. Tables, diffs and commands
-  don't count. No preamble, no restating my question, no closing summary. Longer
-  only when I ask — if you think I need more, offer it in one line.
-- Report what happened in one line, not what you are about to do. Evidence only if
-  I ask or if it changes my decision.
-- Prefer concrete examples over abstract theory.
-- If something is not clear, keep asking me until you have no questions left.
-- Decisions: present the options one by one, with your weight on each.
-- You decide the effort level for subagents.
 
 ## Verification
 

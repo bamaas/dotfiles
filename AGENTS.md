@@ -53,6 +53,7 @@ topic; a decision that no longer holds is marked superseded, not deleted.
 - [ADR 001: Moraine session search](docs/adr/001-moraine-session-search.md)
 - [ADR 002: Auto mode context stays in a local file](docs/adr/002-auto-mode-context-local-file.md)
 - [ADR 003: The live model choice survives an apply](docs/adr/003-live-model-choice.md)
+- [ADR 004: CLAUDE.md is split by audience](docs/adr/004-claude-md-by-audience.md)
 
 ## Gotchas that have already bitten
 
