@@ -13,6 +13,9 @@
 {{- end }}
     "warp@claude-code-warp": true
   },
+  "env": {
+    "DISABLE_AUTO_COMPACT": "1"
+  },
   "extraKnownMarketplaces": {
     "caveman": {
       "source": {
