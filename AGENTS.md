@@ -52,6 +52,7 @@ topic; a decision that no longer holds is marked superseded, not deleted.
 
 - [ADR 001: Moraine session search](docs/adr/001-moraine-session-search.md)
 - [ADR 002: Auto mode context stays in a local file](docs/adr/002-auto-mode-context-local-file.md)
+- [ADR 003: The live model choice survives an apply](docs/adr/003-live-model-choice.md)
 
 ## Gotchas that have already bitten
 
@@ -99,6 +100,8 @@ topic; a decision that no longer holds is marked superseded, not deleted.
   key order, which used to show up as drift and block `chezmoi apply` on a TTY
   prompt. `dot_claude/modify_private_settings.json` keeps the live file when it is
   equal as JSON and only writes the template on a real content change.
+  `model` and `modelSettings` are the exception: Claude Code writes both itself,
+  so the live value wins (ADR 003).
 - **`~/.claude/settings.json` is OS-conditional.** Its deny list drops 34 local-only
   rules (`sudo`, `systemctl`, `brew`, `dd`, the `Read(**/.ssh/*)` family …) on Linux,
   because a deny always beats an allow so the entry has to be absent, not overridden.

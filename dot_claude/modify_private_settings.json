@@ -16,6 +16,15 @@
 {{- if stat $local -}}
 {{-   $desired = set ($desired | fromJson) "autoMode" (include $local | fromJson) | toPrettyJson -}}
 {{- end -}}
+{{- /* Claude Code writes these two keys itself (`/model`, effort changes), so the live value wins (ADR 003). */ -}}
+{{- if .chezmoi.stdin -}}
+{{-   $live := .chezmoi.stdin | fromJson -}}
+{{-   range $key := list "model" "modelSettings" -}}
+{{-     if hasKey $live $key -}}
+{{-       $desired = set ($desired | fromJson) $key (index $live $key) | toPrettyJson -}}
+{{-     end -}}
+{{-   end -}}
+{{- end -}}
 {{- if and .chezmoi.stdin (eq (.chezmoi.stdin | fromJson | toJson) ($desired | fromJson | toJson)) -}}
 {{- .chezmoi.stdin -}}
 {{- else -}}
