@@ -8,11 +8,10 @@
     "claude-hud@claude-hud": true,
     "dx@ykdojo": true,
     "gopls-lsp@claude-plugins-official": true,
-    "i-have-adhd@i-have-adhd": true,
 {{- if eq .chezmoi.os "linux" }}
     "moraine@moraine": true,
 {{- end }}
-    "warp@claude-code-warp": true
+    "i-have-adhd@i-have-adhd": true
   },
   "env": {
     "DISABLE_AUTO_COMPACT": "1"
@@ -21,12 +20,6 @@
     "caveman": {
       "source": {
         "repo": "JuliusBrussee/caveman",
-        "source": "github"
-      }
-    },
-    "claude-code-warp": {
-      "source": {
-        "repo": "warpdotdev/claude-code-warp",
         "source": "github"
       }
     },

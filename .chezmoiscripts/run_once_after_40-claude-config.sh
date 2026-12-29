@@ -140,6 +140,14 @@ if command -v claude >/dev/null 2>&1 \
   claude plugin install i-have-adhd@i-have-adhd -s user >/dev/null 2>&1 || true
 fi
 
+# --- warp plugin: removed ----------------------------------------------------
+# Idempotent removal so existing machines drop it on the next apply.
+if command -v claude >/dev/null 2>&1 \
+   && grep -q '"warp@claude-code-warp"' "$HOME/.claude/plugins/installed_plugins.json" 2>/dev/null; then
+  claude plugin uninstall warp@claude-code-warp >/dev/null 2>&1 || true
+  claude plugin marketplace remove claude-code-warp >/dev/null 2>&1 || true
+fi
+
 # --- mem0 memory MCP (hosted: https://mcp.mem0.ai/mcp) ----------------------
 # One memory backend on purpose. The `mem0@mem0-plugins` Claude Code plugin is
 # deliberately NOT installed: two mem0 backends split writes across two stores.
