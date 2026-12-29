@@ -25,12 +25,6 @@ This block applies unless your prompt says you are a subagent or a workflow node
   about 10 commands, or any remote host) goes to subagents. You plan, brief, and
   rerun the check yourself.
 
-## Changing my system
-
-My machine config lives in `~/git/dotfiles`. Anything written straight into `$HOME`
-gets overwritten from there, so any change meant to survive goes through that repo —
-read its `AGENTS.md` first.
-
 # If you are a subagent or a node of a workflow graph
 
 This block applies when your prompt says you are a subagent or a workflow node. The
@@ -131,6 +125,12 @@ Where to look, per question. Pick one; never search two for the same thing.
   `{topic, repo}`: `repo` is the repo's directory name, left out when the fact
   holds everywhere. `update_memory` replaces the whole metadata object — resend
   every key.
+
+## Changing my system
+
+My machine config lives in `~/git/dotfiles`. Anything written straight into `$HOME`
+gets overwritten from there, so any change meant to survive goes through that repo —
+read its `AGENTS.md` first.
 
 ## Verification
 

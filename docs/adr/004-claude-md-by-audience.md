@@ -68,6 +68,6 @@ before the split.
 
 ```sh
 grep -n '^# ' dot_claude/CLAUDE.md                                # three audience headings, "For every agent" last
-awk '/^# For every agent/{f=1} f&&/^## /' dot_claude/CLAUDE.md    # the five shared sections, then lean-ctx's own heading
+awk '/^# For every agent/{f=1} f&&/^## /' dot_claude/CLAUDE.md    # the six shared sections, then lean-ctx's own heading
 tail -n 1 dot_claude/CLAUDE.md                                    # <!-- /lean-ctx -->
 ```
