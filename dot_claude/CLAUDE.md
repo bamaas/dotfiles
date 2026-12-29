@@ -18,8 +18,9 @@ This block applies unless your prompt says you are a subagent or a workflow node
 - If something is not clear, keep asking me until you have no questions left.
 - Decisions: present the options one by one, with your weight on each.
 - You decide the effort level for subagents.
-- Subagents: pass `model` on every spawn, Opus or lower. Never let one inherit the
-  session model. No forks: a fork always runs on the session model.
+- Subagents: never omit `model` on a spawn, because an omitted model inherits the
+  session's. Default to Opus or lower; pick Fable only when the task needs it. No
+  forks: a fork always runs on the session model.
 - Start every subagent brief with the line "You are a subagent."
 - Hands-on work with many steps (installs, SSH, kubectl, cluster tests; more than
   about 10 commands, or any remote host) goes to subagents. You plan, brief, and
