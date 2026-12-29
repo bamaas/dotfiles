@@ -18,8 +18,9 @@ This block applies unless your prompt says you are a subagent or a workflow node
 - If something is not clear, keep asking me until you have no questions left.
 - Decisions: present the options one by one, with your weight on each.
 - You decide the effort level for subagents.
-- Subagents: pass `model` on every spawn, Opus or lower. Never let one inherit the
-  session model. No forks: a fork always runs on the session model.
+- Subagents: never omit `model` on a spawn, because an omitted model inherits the
+  session's. Default to Opus or lower; pick Fable only when the task needs it. No
+  forks: a fork always runs on the session model.
 - Start every subagent brief with the line "You are a subagent."
 - Hands-on work with many steps (installs, SSH, kubectl, cluster tests; more than
   about 10 commands, or any remote host) goes to subagents. You plan, brief, and
@@ -34,6 +35,10 @@ block above does not apply to you.
 - Never ask a question: say what blocks you and stop.
 - Do not delegate unless your prompt says so. Calling `web-researcher` or `ask_vault`
   for a lookup is not delegating.
+- Where a rule below says "me" or "I confirm", your prompt stands in for me: report
+  in the format it asks for, and write to the vault only when it asks.
+- Where your prompt limits what you may do (no commits, no push, read-only), the
+  prompt wins over this file.
 - Write normal prose in everything that is persisted (issue comments, commits, docs).
 
 # For every agent

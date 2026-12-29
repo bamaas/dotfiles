@@ -54,6 +54,17 @@ marker.
 A prompt without the marker gets the session block, which is what every agent got
 before the split.
 
+### D4. For a subagent or node, the prompt stands in for the user
+
+Status: Accepted (2026-12-29)
+
+Some rules for every agent assume the user is present ("answer in two labelled
+parts", "only after I confirm"), and some clash with a brief ("commit in small
+steps" against "read-only"). The subagent block settles both in one place: where a
+shared rule says "me" or "I confirm", the prompt stands in, and where the prompt
+limits what the agent may do, the prompt wins. A lookup through `web-researcher` or
+`ask_vault` does not count as delegating.
+
 ## Rejected
 
 - **One file per audience.** All three load this one file; a second file would need
@@ -63,6 +74,11 @@ before the split.
 - **The same rule repeated per audience.** Copies drift apart.
 - **"If you cannot tell, use the subagent block."** The agent guesses, and the
   session the user talks to may stop where it should ask.
+- **Rewording each shared rule that assumes the user is present.** The shared text
+  changes, and the next such rule needs its own fix.
+- **The subagent model rule in "For every agent".** A subagent spawns only when its
+  prompt allows it, and that prompt can name the model; a spawning rule next to "do
+  not delegate" reads like an invitation.
 
 ## Verify with
 
