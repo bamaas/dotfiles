@@ -36,6 +36,8 @@ block above does not apply to you.
   for a lookup is not delegating.
 - Where a rule below says "me" or "I confirm", your prompt stands in for me: report
   in the format it asks for, and write to the vault only when it asks.
+- Where your prompt limits what you may do (no commits, no push, read-only), the
+  prompt wins over this file.
 - Write normal prose in everything that is persisted (issue comments, commits, docs).
 
 # For every agent
