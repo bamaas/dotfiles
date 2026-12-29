@@ -63,6 +63,14 @@
     include = ["*/skills/engineering/code-review/**"]
     refreshPeriod = "168h"
 
+[".claude/skills/diagnosing-bugs"]
+    type = "archive"
+    url = "https://github.com/mattpocock/skills/archive/main.tar.gz"
+    exact = true
+    stripComponents = 4
+    include = ["*/skills/engineering/diagnosing-bugs/**"]
+    refreshPeriod = "168h"
+
 # Claude Code skill from github.com/debs-obrien/learn-agent-skills.
 # stripComponents=4 drops "learn-agent-skills-main/.agents/skills/readme-wizard".
 
@@ -83,6 +91,29 @@
     url = "https://github.com/anthropics/claude-plugins-official/archive/main.tar.gz"
     stripComponents = 5
     include = ["*/plugins/skill-creator/skills/skill-creator/**"]
+    refreshPeriod = "168h"
+
+# GitHub's own skill for driving `gh` from an agent (github.com/cli/cli).
+# stripComponents=3 drops "cli-trunk/skills/gh". The archive is the whole gh
+# source tree, about 16 MB.
+
+[".claude/skills/gh"]
+    type = "archive"
+    url = "https://github.com/cli/cli/archive/trunk.tar.gz"
+    exact = true
+    stripComponents = 3
+    include = ["*/skills/gh/**"]
+    refreshPeriod = "168h"
+
+# Home Assistant skill from github.com/homeassistant-ai/skills (community, not
+# Nabu Casa). stripComponents=3 drops "skills-main/skills/home-assistant-best-practices".
+
+[".claude/skills/home-assistant-best-practices"]
+    type = "archive"
+    url = "https://github.com/homeassistant-ai/skills/archive/main.tar.gz"
+    exact = true
+    stripComponents = 3
+    include = ["*/skills/home-assistant-best-practices/**"]
     refreshPeriod = "168h"
 
 # zellij tab finder plugin (github.com/rvcas/room), bound to Alt s in
