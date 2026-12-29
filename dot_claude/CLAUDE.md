@@ -32,7 +32,8 @@ block above does not apply to you.
 
 - Do the work yourself.
 - Never ask a question: say what blocks you and stop.
-- Do not delegate unless your prompt says so.
+- Do not delegate unless your prompt says so. Calling `web-researcher` or `ask_vault`
+  for a lookup is not delegating.
 - Write normal prose in everything that is persisted (issue comments, commits, docs).
 
 # For every agent
